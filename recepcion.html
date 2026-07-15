@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XFLY | Recepción y Acceso</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-xdark text-white font-sans min-h-screen flex flex-col items-center justify-center relative">
+    
+    <div class="absolute top-1/4 right-10 w-64 h-64 bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Header Flotante -->
+    <header class="w-full absolute top-0 p-6 flex justify-between items-center z-50">
+        <a href="index.html" class="flex items-center gap-2 group">
+            <span class="font-heading text-2xl tracking-tighter text-white">
+                X<span class="text-neon">FLY</span>
+            </span>
+            <span class="bg-neon text-xdark text-[9px] font-extrabold px-1.5 py-0.5 uppercase tracking-widest rounded">RECEPCIÓN</span>
+        </a>
+        <button onclick="logout()" class="text-xs font-bold uppercase tracking-wider text-red-500 hover:text-red-400 transition-colors">
+            Salir <i class="fa-solid fa-power-off ml-1"></i>
+        </button>
+    </header>
+
+    <div class="max-w-md w-full bg-xgray border border-white/10 rounded-3xl p-8 sm:p-12 relative z-10 shadow-2xl text-center">
+        
+        <div class="mb-10">
+            <h1 class="font-heading text-3xl uppercase tracking-tighter">CONTROL DE <span class="text-neon">ACCESO</span></h1>
+            <p class="text-gray-400 text-sm mt-2">Valida el ingreso del atleta escaneando su DNI.</p>
+        </div>
+
+        <form id="acceso-form" class="space-y-6">
+            <div>
+                <input type="text" id="acceso-dni" required class="w-full bg-xdark border border-white/10 rounded p-4 text-center text-xl tracking-widest focus:outline-none focus:border-neon text-white font-bold" placeholder="N° de DNI">
+            </div>
+
+            <button type="submit" class="w-full bg-neon text-xdark font-extrabold uppercase text-sm tracking-widest py-4 rounded hover:bg-white transition-all duration-300">
+                Verificar Ingreso <i class="fa-solid fa-right-to-bracket ml-2"></i>
+            </button>
+        </form>
+
+        <!-- Contenedor dinámico de validación -->
+        <div id="acceso-status" class="mt-8 hidden flex flex-col items-center justify-center p-6 border rounded-xl animate-fade-in">
+            <i id="status-icon" class="text-5xl mb-4"></i>
+            <h3 id="status-title" class="font-heading text-xl uppercase tracking-wider mb-2"></h3>
+            <p id="status-msg" class="text-sm font-semibold"></p>
+        </div>
+    </div>
+
+    <script src="js/recepcion.js"></script>
+    <script src="js/common.js"></script>
+</body>
+</html>

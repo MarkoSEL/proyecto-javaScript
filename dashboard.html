@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XFLY | Dashboard Atleta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-xdark text-white font-sans min-h-screen flex flex-col">
+
+    <header class="w-full border-b border-white/10 p-6 flex justify-between items-center bg-xdark/90 backdrop-blur-sm fixed top-0 z-50">
+        <a href="#" class="flex items-center gap-2 group">
+            <span class="font-heading text-2xl tracking-tighter text-white">
+                X<span class="text-neon">FLY</span>
+            </span>
+            <span class="bg-neon text-xdark text-[9px] font-extrabold px-1.5 py-0.5 uppercase tracking-widest rounded">DASHBOARD</span>
+        </a>
+        
+        <!-- Navegación del Atleta -->
+        <nav class="hidden md:flex items-center gap-6 font-semibold tracking-wide text-xs uppercase text-gray-400">
+            <a href="dashboard.html" class="text-neon hover:text-neon transition-colors">Horarios</a>
+            <a href="mis_reservas.html" class="hover:text-white transition-colors">Mis Reservas</a>
+            <a href="mis_datos.html" class="hover:text-white transition-colors">Mi Rutina e IMC</a>
+            <a href="renovar_plan.html" class="hover:text-white transition-colors">Suscripción</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <span id="user-greeting" class="text-xs font-bold uppercase tracking-wider text-gray-400 hidden sm:block"></span>
+            <button onclick="logout()" class="text-xs font-bold uppercase tracking-wider text-red-500 hover:text-red-400 transition-colors">
+                Salir <i class="fa-solid fa-power-off ml-1"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-28 pb-12 px-4 sm:px-6 relative max-w-7xl mx-auto w-full">
+        
+        <div class="mb-10 pb-6 border-b border-white/10 flex flex-col md:flex-row justify-between md:items-end">
+            <div>
+                <span class="text-neon font-extrabold text-xs uppercase tracking-widest block mb-2">// PROGRAMACIÓN DIARIA</span>
+                <h1 class="font-heading text-3xl sm:text-4xl uppercase tracking-tighter">RESERVA DE <span class="text-neon">CLASES</span></h1>
+                <p class="text-gray-400 text-sm mt-2 max-w-lg">Asegura tu cupo en los circuitos de alta intensidad. Los aforos son estrictamente limitados.</p>
+            </div>
+        </div>
+
+        <!-- Alerta de Penalidad (HU-12) -->
+        <div id="penalty-banner" class="hidden mb-8 bg-red-900/30 border-2 border-red-500/50 p-6 rounded-xl text-center relative overflow-hidden shadow-[0_0_15px_rgba(239,68,68,0.2)]">
+            <i class="fa-solid fa-triangle-exclamation text-red-500 text-3xl mb-2"></i>
+            <h2 class="font-heading text-xl uppercase tracking-wider text-red-400 mb-1">CUENTA SUSPENDIDA POR INASISTENCIA</h2>
+            <p class="text-sm font-semibold text-gray-300">Tienes una penalidad pendiente (Sold Out perdido). No podrás reservar nuevas clases hasta regularizar tu estado en Recepción.</p>
+        </div>
+
+        <!-- Contenedor de Mensajes Dinámicos (HU-07) -->
+        <div id="msg-container" class="hidden mb-8 p-4 rounded text-sm font-semibold text-center border">
+            <!-- Messages injected dynamically -->
+        </div>
+
+        <!-- Contenedor Dinámico para las Tarjetas de Clases (HU-06) -->
+        <div class="mb-12">
+            <h2 class="font-heading text-2xl uppercase tracking-widest mb-6">Clases <span class="text-neon">Grupales</span></h2>
+            <div id="clases-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Loading State -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-3 text-center py-10 text-gray-500 animate-pulse">
+                    <i class="fa-solid fa-spinner fa-spin text-3xl mb-4 text-neon"></i>
+                    <p class="text-xs uppercase tracking-widest font-bold">Cargando horarios de combate...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Clases Personales -->
+        <div class="mt-12 border-t border-white/10 pt-12 mb-12">
+            <h2 class="font-heading text-2xl uppercase tracking-widest mb-2">Clases <span class="text-neon">Personales (1 a 1)</span></h2>
+            <p class="text-gray-400 text-sm mb-6">Agenda una sesión privada con tu entrenador favorito.</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Formulario de Reserva -->
+                <div class="lg:col-span-1 bg-xgray border border-white/10 p-6 rounded-2xl h-fit flex flex-col gap-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-bold">Entrenador</label>
+                        <select id="cp-entrenador" required onchange="onEntrenadorChange()" class="w-full bg-xdark border border-white/10 rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-neon focus:ring-1 focus:ring-neon transition-colors">
+                            <option value="" disabled selected>Selecciona un Coach</option>
+                            <option value="Coach Marko">Coach Marko</option>
+                            <option value="Coach Luis">Coach Luis</option>
+                        </select>
+                    </div>
+
+                    <!-- Calendario Visual -->
+                    <div id="cp-calendario-container" class="hidden flex-col gap-4">
+                        <label class="block text-xs uppercase tracking-widest text-gray-400 font-bold border-b border-white/10 pb-2">Selecciona un Día</label>
+                        <div class="bg-xdark p-4 rounded-lg border border-white/5">
+                            <div class="flex justify-between items-center mb-4">
+                                <button id="btn-prev-month" type="button" onclick="cambiarMes(-1)" class="text-gray-400 hover:text-white"><i class="fa-solid fa-chevron-left"></i></button>
+                                <span id="calendario-mes-anio" class="text-sm font-bold uppercase tracking-wider text-neon">MES AÑO</span>
+                                <button id="btn-next-month" type="button" onclick="cambiarMes(1)" class="text-gray-400 hover:text-white"><i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                            <div class="grid grid-cols-7 gap-1 mb-2">
+                                <div class="text-center text-[10px] text-gray-500 font-bold">DO</div>
+                                <div class="text-center text-[10px] text-gray-500 font-bold">LU</div>
+                                <div class="text-center text-[10px] text-gray-500 font-bold">MA</div>
+                                <div class="text-center text-[10px] text-gray-500 font-bold">MI</div>
+                                <div class="text-center text-[10px] text-gray-500 font-bold">JU</div>
+                                <div class="text-center text-[10px] text-gray-500 font-bold">VI</div>
+                                <div class="text-center text-[10px] text-gray-500 font-bold">SA</div>
+                            </div>
+                            <div id="calendario-grid" class="grid grid-cols-7 gap-1">
+                                <!-- Inyectado por JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cuadrícula de Horas -->
+                    <div id="cp-horas-container" class="hidden flex-col gap-4">
+                        <label class="block text-xs uppercase tracking-widest text-gray-400 font-bold border-b border-white/10 pb-2">Horarios Disponibles</label>
+                        <p class="text-[10px] text-gray-500 italic mb-2">Cada sesión dura 2 horas (Entrenamiento + Charla Técnica).</p>
+                        <div id="horas-grid" class="grid grid-cols-3 gap-3">
+                            <!-- Inyectado por JS -->
+                        </div>
+                    </div>
+
+                    <form id="form-clase-personal" onsubmit="reservarClasePersonal(event)" class="hidden mt-4">
+                        <input type="hidden" id="cp-dia" required>
+                        <input type="hidden" id="cp-hora" required>
+                        <div class="p-4 bg-neon/10 border border-neon/30 rounded-lg mb-4">
+                            <p class="text-xs text-neon text-center font-bold">Estás reservando con <span id="res-coach-txt"></span></p>
+                            <p class="text-sm text-white text-center font-bold mt-1" id="res-fecha-txt"></p>
+                        </div>
+                        <button type="submit" class="w-full bg-neon text-xdark font-extrabold uppercase text-xs tracking-widest py-3 rounded hover:bg-white transition-all transform hover:scale-[1.02]">
+                            Confirmar Sesión Privada
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Mis Reservas Personales -->
+                <div class="lg:col-span-2 bg-xgray border border-white/10 p-6 rounded-2xl">
+                    <h3 class="text-sm uppercase tracking-widest text-white font-bold mb-4 border-b border-white/10 pb-2">Mis Sesiones Programadas</h3>
+                    <div id="clases-personales-list" class="space-y-3">
+                        <!-- Inyectado por JS -->
+                        <p class="text-gray-500 text-sm italic">No tienes clases personales programadas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/common.js"></script>
+</body>
+</html>

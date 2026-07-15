@@ -1,0 +1,37 @@
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0a0a0b;
+}
+::-webkit-scrollbar-thumb {
+    background: #ccff00;
+    border-radius: 4px;
+}
+
+/* Outline heavy text for brutalist styling */
+.text-outline {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+    color: transparent;
+}
+.text-outline-neon {
+    -webkit-text-stroke: 1.5px #ccff00;
+    color: transparent;
+}
+
+/* Custom glowing border effects */
+.neon-glow:hover {
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.4);
+    border-color: #ccff00;
+}
+
+/* Glitch animation logic */
+@keyframes glitch {
+    0% { transform: translate(0) }
+    20% { transform: translate(-2px, 2px) }
+    40% { transform: translate(-2px, -2px) }
+    60% { transform: translate(2px, 2px) }
+    80% { transform: translate(2px, -2px) }
+    100% { transform: translate(0) }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XFLY | Mi Perfil y Rutina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-xdark text-white font-sans min-h-screen flex flex-col">
+
+    <header class="w-full border-b border-white/10 p-6 flex justify-between items-center bg-xdark/90 backdrop-blur-sm fixed top-0 z-50">
+        <a href="dashboard.html" class="flex items-center gap-2 group">
+            <span class="font-heading text-2xl tracking-tighter text-white">
+                X<span class="text-neon">FLY</span>
+            </span>
+            <span class="bg-neon text-xdark text-[9px] font-extrabold px-1.5 py-0.5 uppercase tracking-widest rounded">DASHBOARD</span>
+        </a>
+        
+        <nav class="hidden md:flex items-center gap-6 font-semibold tracking-wide text-xs uppercase text-gray-400">
+            <a href="dashboard.html" class="hover:text-white transition-colors">Horarios</a>
+            <a href="mis_reservas.html" class="hover:text-white transition-colors">Mis Reservas</a>
+            <a href="mis_datos.html" class="text-neon hover:text-neon transition-colors">Mi Rutina e IMC</a>
+            <a href="renovar_plan.html" class="hover:text-white transition-colors">Suscripción</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <button onclick="logout()" class="text-xs font-bold uppercase tracking-wider text-red-500 hover:text-red-400 transition-colors">
+                Salir <i class="fa-solid fa-power-off ml-1"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-28 pb-12 px-4 sm:px-6 relative max-w-7xl mx-auto w-full">
+        
+        <div class="mb-10 pb-6 border-b border-white/10">
+            <span class="text-neon font-extrabold text-xs uppercase tracking-widest block mb-2">// EXPEDIENTE TÉCNICO</span>
+            <h1 class="font-heading text-3xl sm:text-4xl uppercase tracking-tighter">PERFIL Y <span class="text-neon">EVALUACIÓN</span></h1>
+            <p class="text-gray-400 text-sm mt-2 max-w-lg">Revisa tus métricas de nutrición y el bloque de ejercicios diseñado para ti.</p>
+        </div>
+
+        <!-- Panel Nutricional Dinámico -->
+        <div id="panel-nutricional" class="hidden mb-12 bg-xdark border-2 border-neon/30 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-[0_0_20px_rgba(204,255,0,0.1)]">
+            <div class="absolute top-0 right-0 p-4 opacity-10">
+                <i class="fa-solid fa-apple-whole text-9xl"></i>
+            </div>
+            <div class="relative z-10 flex flex-col lg:flex-row justify-between lg:items-center gap-8">
+                <div>
+                    <span class="text-neon font-extrabold text-[10px] uppercase tracking-widest block mb-1"><i class="fa-solid fa-stethoscope mr-1"></i> PLAN NUTRICIONAL ASIGNADO</span>
+                    <h2 class="font-heading text-3xl uppercase text-white mb-2" id="nutri-objetivo">OBJETIVO</h2>
+                    <p class="text-gray-400 text-sm">Basado en tu evaluación metabólica (Mifflin-St Jeor). Sigue esta guía para alcanzar tu meta.</p>
+                </div>
+                
+                <div class="flex flex-wrap gap-6 items-center">
+                    <div class="text-center bg-xgray px-6 py-4 rounded-xl border border-white/5">
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Kcal Diarias</p>
+                        <p id="nutri-kcal" class="font-heading text-4xl text-white">0</p>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="text-center">
+                            <i class="fa-solid fa-drumstick-bite text-blue-400 mb-1"></i>
+                            <p id="nutri-pro" class="font-bold text-sm text-white">0g</p>
+                            <p class="text-[9px] uppercase font-bold text-gray-500">PRO</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa-solid fa-bowl-rice text-yellow-500 mb-1"></i>
+                            <p id="nutri-carb" class="font-bold text-sm text-white">0g</p>
+                            <p class="text-[9px] uppercase font-bold text-gray-500">CARB</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa-solid fa-droplet text-red-400 mb-1"></i>
+                            <p id="nutri-gras" class="font-bold text-sm text-white">0g</p>
+                            <p class="text-[9px] uppercase font-bold text-gray-500">GRAS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Columna 1: Info e IMC -->
+            <div class="lg:col-span-1 space-y-8">
+                <!-- Tarjeta Atleta -->
+                <div class="bg-xgray border border-white/10 rounded-2xl p-6 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-neon/10 rounded-full blur-xl pointer-events-none"></div>
+                    <h3 class="text-xs uppercase font-extrabold text-white tracking-widest mb-4">Información del Atleta</h3>
+                    <div id="perfil-info" class="space-y-4">
+                        <!-- Inyectado por JS -->
+                    </div>
+                </div>
+
+                <!-- Tarjeta Nutrición -->
+                <div class="bg-xgray border border-white/10 rounded-2xl p-6 relative">
+                    <h3 class="text-xs uppercase font-extrabold text-white tracking-widest mb-4">Evaluación Físico-Clínica</h3>
+                    <div id="imc-info" class="text-sm text-gray-400">
+                        <!-- Inyectado por JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna 2: Rutina Asignada -->
+            <div class="lg:col-span-2">
+                <div class="bg-xgray border border-white/10 rounded-2xl p-6 sm:p-8 h-full">
+                    <h3 class="text-xs uppercase font-extrabold text-neon tracking-widest mb-6">Bloque de Entrenamiento (WOD)</h3>
+                    <div id="rutina-container">
+                        <!-- Inyectado por JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/mis_datos.js"></script>
+    <script src="js/common.js"></script>
+</body>
+</html>

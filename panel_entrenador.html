@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XFLY | Panel del Entrenador</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-xdark text-white font-sans min-h-screen flex flex-col">
+
+    <header class="w-full border-b border-white/10 p-6 flex justify-between items-center bg-xdark/90 backdrop-blur-sm fixed top-0 z-50">
+        <a href="#" class="flex items-center gap-2 group">
+            <span class="font-heading text-2xl tracking-tighter text-white">
+                X<span class="text-neon">FLY</span>
+            </span>
+            <span class="bg-neon text-xdark text-[9px] font-extrabold px-1.5 py-0.5 uppercase tracking-widest rounded">COACH</span>
+        </a>
+        <div class="flex items-center gap-4">
+            <span id="user-greeting" class="text-xs font-bold uppercase tracking-wider text-gray-400"></span>
+            <button onclick="logout()" class="text-xs font-bold uppercase tracking-wider text-red-500 hover:text-red-400 transition-colors">
+                Salir <i class="fa-solid fa-power-off ml-1"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow flex flex-col pt-24 pb-12 px-4 sm:px-6 relative max-w-5xl mx-auto w-full">
+        
+        <!-- Tabs Navigation -->
+        <div class="mb-8 border-b border-white/10 flex overflow-x-auto no-scrollbar">
+            <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-white border-b-2 border-neon hover:text-white transition-colors whitespace-nowrap">Dashboard</button>
+            <button onclick="switchTab('rutinas')" id="tab-btn-rutinas" class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-gray-500 border-b-2 border-transparent hover:text-white transition-colors whitespace-nowrap">Asignar Rutinas</button>
+            <button onclick="switchTab('atletas')" id="tab-btn-atletas" class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-gray-500 border-b-2 border-transparent hover:text-white transition-colors whitespace-nowrap">Mis Atletas</button>
+            <button onclick="switchTab('asistencia')" id="tab-btn-asistencia" class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-gray-500 border-b-2 border-transparent hover:text-white transition-colors whitespace-nowrap">Asistencia</button>
+        </div>
+
+        <!-- Feedback Messages Container -->
+        <div id="msg-container" class="hidden mb-6 p-4 rounded text-sm font-semibold text-center border">
+            <!-- Messages injected dynamically -->
+        </div>
+
+        <!-- TAB: DASHBOARD -->
+        <div id="tab-dashboard" class="block">
+            <div class="mb-10 border-b border-white/10 pb-6">
+                <h1 class="font-heading text-3xl uppercase tracking-tighter">DASHBOARD <span class="text-neon">PRINCIPAL</span></h1>
+                <p class="text-gray-400 text-sm mt-2">Resumen de tus clases grupales y entrenamientos privados.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Clases Grupales -->
+                <div class="bg-xgray border border-white/10 rounded-2xl p-6">
+                    <h2 class="text-xs uppercase font-extrabold text-neon tracking-widest mb-4"><i class="fa-solid fa-users mr-2"></i>Clases Grupales (Hoy)</h2>
+                    <div id="clases-grupales-list" class="space-y-4">
+                        <!-- Mocked by JS -->
+                    </div>
+                </div>
+                
+                <!-- Citas Privadas -->
+                <div class="bg-xgray border border-white/10 rounded-2xl p-6">
+                    <h2 class="text-xs uppercase font-extrabold text-neon tracking-widest mb-4"><i class="fa-solid fa-user mr-2"></i>Entrenamientos Privados (Hoy)</h2>
+                    <div id="clases-privadas-list" class="space-y-4">
+                        <!-- Mocked by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: RUTINAS -->
+        <div id="tab-rutinas" class="hidden">
+            <div class="mb-10 border-b border-white/10 pb-6">
+                <h1 class="font-heading text-3xl uppercase tracking-tighter">ASIGNACIÓN DE <span class="text-neon">RUTINAS</span></h1>
+                <p class="text-gray-400 text-sm mt-2">Crea rutinas personalizadas combinando múltiples grupos musculares.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Columna Izquierda: Formulario -->
+            <div class="bg-xgray border border-white/10 rounded-2xl p-6 sm:p-8">
+                <h2 class="text-xs uppercase font-extrabold text-neon tracking-widest mb-6">Nueva Asignación</h2>
+                <form id="rutina-form" class="space-y-6">
+                    <div>
+                        <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Seleccionar Atleta:</label>
+                        <select id="atleta-select" required class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white">
+                            <option value="" disabled selected>Cargando atletas...</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Grupo Muscular:</label>
+                        <select id="musculo-select" required disabled class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white disabled:opacity-50 disabled:cursor-not-allowed">
+                            <option value="" disabled selected>Selecciona un grupo muscular...</option>
+                            <option value="10">Abdominales (Core)</option>
+                            <option value="8">Brazos</option>
+                            <option value="12">Espalda</option>
+                            <option value="11">Pecho</option>
+                            <option value="9">Piernas</option>
+                            <option value="13">Hombros</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Bloque de Ejercicios (Mantén CTRL para selección múltiple):</label>
+                        <select id="ejercicios-select" multiple required disabled class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white h-48 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <option value="" disabled>Esperando selección de grupo muscular...</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Días de Entrenamiento:</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <label class="flex items-center space-x-2 text-sm text-gray-300">
+                                <input type="checkbox" name="dias" value="Lunes" disabled class="form-checkbox text-neon bg-xdark border-white/10 rounded disabled:opacity-50">
+                                <span>Lunes</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-sm text-gray-300">
+                                <input type="checkbox" name="dias" value="Martes" disabled class="form-checkbox text-neon bg-xdark border-white/10 rounded disabled:opacity-50">
+                                <span>Martes</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-sm text-gray-300">
+                                <input type="checkbox" name="dias" value="Miércoles" disabled class="form-checkbox text-neon bg-xdark border-white/10 rounded disabled:opacity-50">
+                                <span>Miércoles</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-sm text-gray-300">
+                                <input type="checkbox" name="dias" value="Jueves" disabled class="form-checkbox text-neon bg-xdark border-white/10 rounded disabled:opacity-50">
+                                <span>Jueves</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-sm text-gray-300">
+                                <input type="checkbox" name="dias" value="Viernes" disabled class="form-checkbox text-neon bg-xdark border-white/10 rounded disabled:opacity-50">
+                                <span>Viernes</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-sm text-gray-300">
+                                <input type="checkbox" name="dias" value="Sábado" disabled class="form-checkbox text-neon bg-xdark border-white/10 rounded disabled:opacity-50">
+                                <span>Sábado</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-sm text-gray-300">
+                                <input type="checkbox" name="dias" value="Domingo" disabled class="form-checkbox text-neon bg-xdark border-white/10 rounded disabled:opacity-50">
+                                <span>Domingo</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="button" id="btn-add-lista" onclick="agregarEjerciciosTemporal()" disabled class="w-full bg-white/10 text-white font-extrabold uppercase text-sm tracking-widest py-3 rounded hover:bg-white/20 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                            Añadir al Calendario <i class="fa-solid fa-calendar-plus ml-2"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+
+
+            <!-- Columna Derecha: Rutina en Construcción (Carrito) -->
+            <div class="bg-xgray border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col">
+                <h2 class="text-xs uppercase font-extrabold text-neon tracking-widest mb-2">Rutina Semanal en Construcción</h2>
+                <p class="text-xs text-gray-400 mb-4">Añade ejercicios de diferentes grupos musculares antes de guardar.</p>
+                
+                <div id="calendario-container" class="flex-grow space-y-4 overflow-y-auto pr-2 max-h-[400px] no-scrollbar">
+                    <!-- Los días se renderizarán aquí vía JS -->
+                    <div class="text-center text-gray-500 text-xs italic py-8">
+                        No has añadido ejercicios al calendario aún.
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/10 mt-auto">
+                    <button type="button" onclick="mostrarModalGuardar()" id="btn-guardar-rutina" disabled class="w-full bg-neon text-xdark font-extrabold uppercase text-sm tracking-widest py-3 rounded hover:bg-white transition-all duration-300 opacity-50 cursor-not-allowed">
+                        Guardar y Asignar Rutina <i class="fa-solid fa-floppy-disk ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        </div> <!-- Fin TAB RUTINAS -->
+
+        <!-- TAB: ESTADO DE ATLETAS -->
+        <div id="tab-atletas" class="hidden">
+            <div class="mb-10 border-b border-white/10 pb-6">
+                <h1 class="font-heading text-3xl uppercase tracking-tighter">CONTROL DE <span class="text-neon">ATLETAS</span></h1>
+                <p class="text-gray-400 text-sm mt-2">Verifica quiénes ya tienen una rutina asignada y quiénes faltan.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Con Rutina -->
+                <div class="bg-xgray border border-white/10 rounded-2xl p-6">
+                    <h2 class="text-xs uppercase font-extrabold text-neon tracking-widest mb-4"><i class="fa-solid fa-check-circle mr-2"></i>Con Rutina Asignada</h2>
+                    <ul id="lista-con-rutina" class="space-y-2 text-sm text-gray-300">
+                        <!-- Injected via JS -->
+                    </ul>
+                </div>
+                
+                <!-- Sin Rutina -->
+                <div class="bg-xgray border border-white/10 rounded-2xl p-6 border-l-4 border-l-red-500">
+                    <h2 class="text-xs uppercase font-extrabold text-red-500 tracking-widest mb-4"><i class="fa-solid fa-circle-exclamation mr-2"></i>Sin Rutina (Pendientes)</h2>
+                    <ul id="lista-sin-rutina" class="space-y-2 text-sm text-gray-300">
+                        <!-- Injected via JS -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: ASISTENCIA -->
+        <div id="tab-asistencia" class="hidden">
+        
+        <!-- Sección de Control de Asistencia (HU-10, HU-11, HU-12) -->
+        <div class="mt-12 mb-10 border-b border-white/10 pb-6">
+            <h1 class="font-heading text-3xl uppercase tracking-tighter">CONTROL DE <span class="text-neon">ASISTENCIA</span></h1>
+            <p class="text-gray-400 text-sm mt-2">Registra asistencias y cierra el control por clase para aplicar penalidades.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Tabla Grupales -->
+            <div class="bg-xgray border border-white/10 rounded-2xl p-6 overflow-x-auto">
+                <h2 class="text-xs uppercase font-extrabold text-neon tracking-widest mb-4">Atletas en Clases Grupales</h2>
+                <div id="grupales-container" class="space-y-6">
+                    <!-- Las tablas de cada clase se inyectan aquí vía JS -->
+                </div>
+            </div>
+
+            <!-- Tabla Privadas -->
+            <div class="bg-xgray border border-white/10 rounded-2xl p-6 overflow-x-auto flex flex-col">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xs uppercase font-extrabold text-neon tracking-widest">Atletas en Clases Privadas</h2>
+                    <button id="btn-cerrar-privadas" onclick="aplicarPenalidadesPorClase('Privadas', 'privadas-container')" class="bg-red-600/80 text-white font-extrabold uppercase text-[9px] tracking-widest px-3 py-1.5 rounded hover:bg-red-500 transition-colors">
+                        Cerrar Asistencia <i class="fa-solid fa-gavel ml-1"></i>
+                    </button>
+                </div>
+                <table class="w-full text-left text-sm">
+                    <thead class="text-[10px] uppercase bg-xdark text-gray-400">
+                        <tr>
+                            <th class="px-4 py-3 rounded-tl-lg">Atleta</th>
+                            <th class="px-4 py-3 text-center">Faltas</th>
+                            <th class="px-4 py-3 text-right rounded-tr-lg">Asistencia</th>
+                        </tr>
+                    </thead>
+                    <tbody id="asistencia-privadas-body" class="divide-y divide-white/5">
+                        <!-- Inyectado por JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div> <!-- Fin TAB ASISTENCIA -->
+
+        <!-- MODAL: Guardar Rutina y Agendar Revisión -->
+        <div id="modal-guardar" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+            <div class="bg-xgray border border-white/10 rounded-2xl w-full max-w-md p-6 sm:p-8 transform scale-95 transition-transform duration-300">
+                <div class="flex justify-between items-start mb-6">
+                    <h2 class="font-heading text-2xl uppercase tracking-tighter text-white">ÚLTIMO <span class="text-neon">PASO</span></h2>
+                    <button onclick="cerrarModalGuardar()" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-6">Has armado la rutina con éxito. Ahora, asigna una fecha para la próxima revisión física del progreso del atleta.</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Próxima Revisión Física:</label>
+                        <input type="datetime-local" id="revision-date-modal" class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white">
+                    </div>
+                    
+                    <button onclick="confirmarGuardarRutina()" class="w-full bg-neon text-xdark font-extrabold uppercase text-sm tracking-widest py-3 rounded hover:bg-white transition-all duration-300 mt-4">
+                        Confirmar y Finalizar <i class="fa-solid fa-check ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="js/trainer.js"></script>
+    <script src="js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XFLY | Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-xdark text-white font-sans min-h-screen flex flex-col">
+
+    <header class="w-full border-b border-white/10 p-6 flex justify-between items-center bg-xdark/90 backdrop-blur-sm fixed top-0 z-50">
+        <a href="#" class="flex items-center gap-2 group">
+            <span class="font-heading text-2xl tracking-tighter text-white">
+                X<span class="text-neon">FLY</span>
+            </span>
+            <span class="bg-neon text-xdark text-[9px] font-extrabold px-1.5 py-0.5 uppercase tracking-widest rounded">ADMINISTRACIÓN</span>
+        </a>
+        
+        <div class="flex items-center gap-4">
+            <span id="user-greeting" class="text-xs font-bold uppercase tracking-wider text-gray-400"></span>
+            <button onclick="logout()" class="text-xs font-bold uppercase tracking-wider text-red-500 hover:text-red-400 transition-colors">
+                Salir <i class="fa-solid fa-power-off ml-1"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-28 pb-12 px-4 sm:px-6 relative max-w-7xl mx-auto w-full">
+        
+        <div class="mb-10 pb-6 border-b border-white/10">
+            <h1 class="font-heading text-3xl uppercase tracking-tighter">CENTRO DE <span class="text-neon">COMANDO</span></h1>
+            <p class="text-gray-400 text-sm mt-2 max-w-lg">Gestión de usuarios y configuración de aforos de las sedes.</p>
+        </div>
+
+        <div id="msg-container" class="hidden mb-6 p-4 rounded text-sm font-semibold text-center border">
+            <!-- Messages injected dynamically -->
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- PANEL DE USUARIOS (HU-13) -->
+            <div class="bg-xgray border border-white/10 rounded-2xl p-6 sm:p-8 overflow-hidden">
+                <h2 class="text-xs uppercase font-extrabold text-neon tracking-widest mb-6">Gestión de Escuadrón (Atletas)</h2>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="text-[10px] uppercase bg-xdark text-gray-400">
+                            <tr>
+                                <th class="px-4 py-3 rounded-tl-lg">ID / Nombre</th>
+                                <th class="px-4 py-3 text-center">Estado</th>
+                                <th class="px-4 py-3 text-right rounded-tr-lg">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usuarios-table-body" class="divide-y divide-white/5">
+                            <!-- Inyectado por JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PANEL DE CLASES Y AFORO (CRUD) -->
+            <div class="bg-xgray border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col h-[500px]">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xs uppercase font-extrabold text-neon tracking-widest">Gestión de Clases Grupales</h2>
+                    <button onclick="abrirModalClase()" class="bg-neon text-xdark text-[10px] uppercase font-extrabold tracking-widest px-4 py-2 rounded hover:bg-white transition-colors">
+                        <i class="fa-solid fa-plus mr-1"></i> Nueva
+                    </button>
+                </div>
+                
+                <div class="overflow-y-auto flex-grow pr-2 no-scrollbar">
+                    <table class="w-full text-left text-sm">
+                        <thead class="text-[10px] uppercase bg-xdark text-gray-400 sticky top-0 z-10">
+                            <tr>
+                                <th class="px-4 py-3 rounded-tl-lg">Clase</th>
+                                <th class="px-4 py-3 text-center">Horario</th>
+                                <th class="px-4 py-3 text-center">Aforo</th>
+                                <th class="px-4 py-3 text-right rounded-tr-lg">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clases-table-body" class="divide-y divide-white/5">
+                            <!-- Inyectado por JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL CREAR/EDITAR CLASE -->
+    <div id="modal-clase" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-xdark border border-white/10 p-6 sm:p-8 rounded-2xl w-full max-w-md transform scale-95 transition-transform duration-300 relative shadow-[0_0_30px_rgba(204,255,0,0.05)]">
+            <button onclick="cerrarModalClase()" class="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 id="modal-clase-titulo" class="font-heading text-2xl uppercase tracking-tighter text-white mb-6">NUEVA <span class="text-neon">CLASE</span></h3>
+            
+            <form id="form-clase" onsubmit="guardarClase(event)" class="space-y-4">
+                <input type="hidden" id="clase-id">
+                
+                <div>
+                    <label class="block text-xs uppercase font-extrabold text-gray-400 tracking-widest mb-2">Disciplina</label>
+                    <select id="clase-disciplina" required class="w-full bg-xgray border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neon appearance-none text-sm">
+                        <option value="CrossFit">CrossFit</option>
+                        <option value="Funcional">Funcional</option>
+                        <option value="Hipertrofia">Hipertrofia</option>
+                        <option value="Yoga">Yoga</option>
+                        <option value="Pilates">Pilates</option>
+                        <option value="Spinning">Spinning</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase font-extrabold text-gray-400 tracking-widest mb-2">Entrenador (Coach)</label>
+                    <input type="text" id="clase-entrenador" required placeholder="Ej: Marko Aliaga" class="w-full bg-xgray border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neon placeholder-gray-600 text-sm">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase font-extrabold text-gray-400 tracking-widest mb-2">Día</label>
+                        <select id="clase-dia" required class="w-full bg-xgray border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neon appearance-none text-sm">
+                            <option value="Lunes">Lunes</option>
+                            <option value="Martes">Martes</option>
+                            <option value="Miércoles">Miércoles</option>
+                            <option value="Jueves">Jueves</option>
+                            <option value="Viernes">Viernes</option>
+                            <option value="Sábado">Sábado</option>
+                            <option value="Domingo">Domingo</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase font-extrabold text-gray-400 tracking-widest mb-2">Hora (24h)</label>
+                        <input type="time" id="clase-hora" required class="w-full bg-xgray border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neon text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase font-extrabold text-gray-400 tracking-widest mb-2">Aforo Máximo</label>
+                    <input type="number" id="clase-aforo" required min="1" max="100" class="w-full bg-xgray border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neon placeholder-gray-600 text-sm">
+                </div>
+
+                <button type="submit" class="w-full bg-neon text-xdark font-extrabold uppercase text-sm tracking-widest py-3 rounded hover:bg-white transition-all duration-300 mt-4">
+                    Guardar Clase <i class="fa-solid fa-floppy-disk ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL VER INSCRITOS -->
+    <div id="modal-inscritos" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-xdark border border-white/10 p-6 sm:p-8 rounded-2xl w-full max-w-lg transform scale-95 transition-transform duration-300 relative">
+            <button onclick="cerrarModalInscritos()" class="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="font-heading text-2xl uppercase tracking-tighter text-white mb-2">ATLETAS <span class="text-neon">INSCRITOS</span></h3>
+            <p id="inscritos-clase-info" class="text-xs text-gray-400 uppercase tracking-widest mb-6 border-b border-white/10 pb-4"></p>
+            
+            <div class="overflow-y-auto max-h-[300px] pr-2 no-scrollbar">
+                <ul id="lista-inscritos" class="space-y-3">
+                    <!-- Inyectado vía JS -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script src="js/common.js"></script>
+</body>
+</html>

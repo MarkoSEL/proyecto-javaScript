@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XFLY | Membresía y Pagos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-xdark text-white font-sans min-h-screen flex flex-col">
+
+    <header class="w-full border-b border-white/10 p-6 flex justify-between items-center bg-xdark/90 backdrop-blur-sm fixed top-0 z-50">
+        <a href="dashboard.html" class="flex items-center gap-2 group">
+            <span class="font-heading text-2xl tracking-tighter text-white">
+                X<span class="text-neon">FLY</span>
+            </span>
+            <span class="bg-neon text-xdark text-[9px] font-extrabold px-1.5 py-0.5 uppercase tracking-widest rounded">PAGOS</span>
+        </a>
+        
+        <nav class="hidden md:flex items-center gap-6 font-semibold tracking-wide text-xs uppercase text-gray-400">
+            <a href="dashboard.html" class="hover:text-white transition-colors">Horarios</a>
+            <a href="mis_reservas.html" class="hover:text-white transition-colors">Mis Reservas</a>
+            <a href="mis_datos.html" class="hover:text-white transition-colors">Mi Rutina e IMC</a>
+            <a href="renovar_plan.html" class="text-neon hover:text-neon transition-colors">Suscripción</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <button onclick="logout()" class="text-xs font-bold uppercase tracking-wider text-red-500 hover:text-red-400 transition-colors">
+                Salir <i class="fa-solid fa-power-off ml-1"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-28 pb-12 px-4 sm:px-6 relative max-w-4xl mx-auto w-full">
+        
+        <div class="mb-10 pb-6 border-b border-white/10">
+            <span class="text-neon font-extrabold text-xs uppercase tracking-widest block mb-2">// GESTIÓN FINANCIERA</span>
+            <h1 class="font-heading text-3xl sm:text-4xl uppercase tracking-tighter">ESTADO DE <span class="text-neon">CUENTA</span></h1>
+            <p class="text-gray-400 text-sm mt-2 max-w-lg">Renueva tu plan o paga tus multas de inasistencia para reactivar tu cuenta.</p>
+        </div>
+
+        <div id="msg-container" class="hidden mb-6 p-4 rounded text-sm font-semibold text-center border">
+            <!-- Messages injected dynamically -->
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Estado Actual -->
+            <div class="bg-xgray border border-white/10 rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-4 w-32 h-32 bg-neon/10 rounded-full blur-xl pointer-events-none"></div>
+                <h2 class="text-xs uppercase font-extrabold text-white tracking-widest mb-6">Membresía Actual</h2>
+                
+                <div id="membresia-info" class="space-y-4">
+                    <!-- Inyectado por JS -->
+                </div>
+            </div>
+
+            <!-- Formulario de Pago -->
+            <div class="bg-xgray border border-white/10 rounded-2xl p-6 sm:p-8">
+                <h2 class="text-xs uppercase font-extrabold text-neon tracking-widest mb-6">Pagar / Renovar</h2>
+                
+                <form id="pago-form" class="space-y-6">
+                    <div>
+                        <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Seleccionar Acción:</label>
+                        <select id="pago-accion" required class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white">
+                            <option value="Renovar">Renovar / Cambiar Plan</option>
+                            <option value="Multa">Pagar Multa por Inasistencia ($15)</option>
+                        </select>
+                    </div>
+
+                    <div id="opciones-plan">
+                        <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Seleccionar Nuevo Plan:</label>
+                        <select id="nuevo-plan" class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white">
+                            <option value="Xfly Basic">Xfly Basic ($29/mes)</option>
+                            <option value="Xfly Pro">Xfly Black Gold ($49/mes)</option>
+                            <option value="Xfly Max">Xfly VIP Elite Recovery ($79/mes)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Tarjeta (Simulada):</label>
+                        <input type="text" id="pago-tarjeta" required class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white tracking-widest" placeholder="XXXX XXXX XXXX XXXX" value="4111 1111 1111 1111">
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-neon text-xdark font-extrabold uppercase text-sm tracking-widest py-4 rounded hover:bg-white transition-all duration-300">
+                            Procesar Pago <i class="fa-solid fa-credit-card ml-2"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/renovacion.js"></script>
+    <script src="js/common.js"></script>
+</body>
+</html>

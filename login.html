@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XFLY | Acceso</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-xdark text-white font-sans min-h-screen flex flex-col">
+
+    <header class="w-full border-b border-white/10 p-6 flex justify-between items-center bg-xdark/90 backdrop-blur-sm fixed top-0 z-50">
+        <a href="index.html" class="flex items-center gap-2 group">
+            <span class="font-heading text-2xl tracking-tighter text-white group-hover:text-neon transition-colors duration-300">
+                X<span class="text-neon">FLY</span>
+            </span>
+            <span class="bg-neon text-xdark text-[9px] font-extrabold px-1.5 py-0.5 uppercase tracking-widest rounded">GYM</span>
+        </a>
+        <a href="registro.html" class="text-xs font-bold uppercase tracking-wider text-neon hover:text-white transition-colors">
+            Crear Cuenta <i class="fa-solid fa-arrow-right ml-1"></i>
+        </a>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center py-24 px-4 relative">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&q=80&w=1920" 
+                 alt="Login Background" 
+                 class="w-full h-full object-cover opacity-20 filter grayscale contrast-125">
+            <div class="absolute inset-0 bg-gradient-to-t from-xdark via-xdark/80 to-transparent"></div>
+        </div>
+
+        <div class="max-w-md w-full bg-xgray/90 backdrop-blur-md border border-white/10 rounded-3xl p-8 relative z-10 shadow-2xl">
+            <div class="text-center mb-10">
+                <h1 class="font-heading text-3xl uppercase tracking-tighter">INICIAR <span class="text-neon">SESIÓN</span></h1>
+                <p class="text-gray-400 text-sm mt-2">Accede a tu panel y controla tus entrenamientos.</p>
+            </div>
+
+            <!-- Contenedor dinámico de Errores (DOM) -->
+            <div id="login-error" class="hidden mb-6 bg-red-900/20 border border-red-500/50 text-red-400 text-sm font-semibold p-3 rounded text-center">
+                <!-- Errores inyectados dinámicamente -->
+            </div>
+
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Correo Electrónico:</label>
+                    <input type="email" id="login-correo" required class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white" placeholder="atleta@xfly.com">
+                </div>
+                
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="block text-[11px] uppercase font-bold text-gray-400">Contraseña:</label>
+                        <a href="#" class="text-[10px] text-gray-500 hover:text-neon underline">¿Olvidaste tu clave?</a>
+                    </div>
+                    <input type="password" id="login-password" required class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white" placeholder="••••••••">
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-neon text-xdark font-extrabold uppercase text-sm tracking-widest py-4 rounded hover:bg-white transition-all duration-300 transform hover:scale-[1.01]">
+                        Ingresar al Sistema <i class="fa-solid fa-right-to-bracket ml-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

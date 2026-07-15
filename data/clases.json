@@ -1,0 +1,50 @@
+[
+    {
+        "id": "C001",
+        "disciplina": "Circuito Funcional",
+        "sede": "Central",
+        "hora": "07:00",
+        "aforo_max": 20,
+        "cupos_ocupados": 15
+    },
+    {
+        "id": "C002",
+        "disciplina": "Circuito HIIT",
+        "sede": "Norte",
+        "hora": "08:30",
+        "aforo_max": 15,
+        "cupos_ocupados": 15
+    },
+    {
+        "id": "C003",
+        "disciplina": "X-Spinning DJ Live",
+        "sede": "Sur",
+        "hora": "18:00",
+        "aforo_max": 25,
+        "cupos_ocupados": 10
+    },
+    {
+        "id": "C004",
+        "disciplina": "Combat Box",
+        "sede": "Este",
+        "hora": "19:00",
+        "aforo_max": 12,
+        "cupos_ocupados": 5
+    },
+    {
+        "id": "C005",
+        "disciplina": "Power Lifting Elite",
+        "sede": "Central",
+        "hora": "20:00",
+        "aforo_max": 10,
+        "cupos_ocupados": 2
+    },
+    {
+        "id": "C006",
+        "disciplina": "Yoga Alto Rendimiento",
+        "sede": "West",
+        "hora": "21:00",
+        "aforo_max": 15,
+        "cupos_ocupados": 0
+    }
+]

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XFLY | Registro y Membresía</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-xdark text-white font-sans min-h-screen flex flex-col">
+
+    <header class="w-full border-b border-white/10 p-6 flex justify-between items-center bg-xdark/90 backdrop-blur-sm fixed top-0 z-50">
+        <a href="index.html" class="flex items-center gap-2 group">
+            <span class="font-heading text-2xl tracking-tighter text-white group-hover:text-neon transition-colors duration-300">
+                X<span class="text-neon">FLY</span>
+            </span>
+            <span class="bg-neon text-xdark text-[9px] font-extrabold px-1.5 py-0.5 uppercase tracking-widest rounded">GYM</span>
+        </a>
+        <a href="login.html" class="text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-neon transition-colors">
+            Ya tengo cuenta <i class="fa-solid fa-arrow-right ml-1"></i>
+        </a>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center py-24 px-4 sm:px-6 relative">
+        <div class="absolute top-1/4 right-10 w-64 h-64 bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-48 h-48 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-4xl w-full bg-xgray border border-white/10 rounded-3xl p-8 sm:p-12 relative z-10 shadow-2xl">
+            <div class="text-center mb-10">
+                <span class="text-neon font-extrabold text-xs uppercase tracking-widest block mb-2">// INICIO DE ASALTO</span>
+                <h1 class="font-heading text-3xl sm:text-4xl uppercase">REGISTRO Y PAGO</h1>
+                <p class="text-gray-400 text-sm mt-2 max-w-md mx-auto">Únete al escuadrón XFLY. Ingresa tus datos personales y de facturación para activar tu acceso inmediato.</p>
+            </div>
+
+            <!-- Contenedor dinámico de Errores (DOM) -->
+            <div id="error-container" class="hidden mb-6 bg-red-900/20 border border-red-500/50 text-red-400 text-sm font-semibold p-4 rounded text-center">
+                <!-- Errores inyectados dinámicamente -->
+            </div>
+
+            <form id="registroForm" class="space-y-8">
+                <!-- SECCIÓN 1: Datos Personales -->
+                <div class="border-t border-white/5 pt-6">
+                    <h3 class="text-xs uppercase font-extrabold text-neon tracking-widest mb-4"><i class="fa-solid fa-user mr-2"></i>1. Datos de Atleta</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Nombres y Apellidos:</label>
+                            <input type="text" id="reg-nombre" class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white" placeholder="Ej: Juan Perez">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Correo Electrónico:</label>
+                            <input type="email" id="reg-correo" class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white" placeholder="juan@correo.com">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Contraseña (Mín. 6 caracteres):</label>
+                            <input type="password" id="reg-password" class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white" placeholder="••••••••">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">DNI / Documento (8 dígitos):</label>
+                            <input type="text" id="reg-dni" class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white" placeholder="12345678">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 2: Membresía -->
+                <div class="border-t border-white/5 pt-6">
+                    <h3 class="text-xs uppercase font-extrabold text-neon tracking-widest mb-4"><i class="fa-solid fa-dumbbell mr-2"></i>2. Selección de Plan</h3>
+                    <div>
+                        <select id="reg-plan" class="w-full bg-xdark border border-white/10 rounded p-4 text-sm focus:outline-none focus:border-neon text-white cursor-pointer font-semibold uppercase">
+                            <option value="" disabled selected>Selecciona un Plan...</option>
+                            <option value="Xfly Basic">Xfly Basic - Acceso Simple ($29/mes)</option>
+                            <option value="Xfly Pro">Xfly Black Gold - Multisede ($49/mes) ★</option>
+                            <option value="Xfly Max">Xfly VIP Elite Recovery ($79/mes)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 3: Facturación -->
+                <div class="border-t border-white/5 pt-6">
+                    <h3 class="text-xs uppercase font-extrabold text-neon tracking-widest mb-4"><i class="fa-solid fa-credit-card mr-2"></i>3. Tarjeta de Pago</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Número de Tarjeta (16 dígitos):</label>
+                            <input type="text" id="reg-tarjeta" class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white tracking-widest" placeholder="0000 0000 0000 0000">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">Expiración (MM/AA):</label>
+                            <input type="text" id="reg-expiracion" class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white tracking-widest" placeholder="12/25">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase font-bold text-gray-400 mb-2">CVV (3 dígitos):</label>
+                            <input type="password" id="reg-cvv" class="w-full bg-xdark border border-white/10 rounded p-3 text-sm focus:outline-none focus:border-neon text-white tracking-widest" placeholder="•••">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6">
+                    <button type="submit" class="w-full bg-neon text-xdark font-extrabold uppercase text-sm tracking-widest py-4 rounded hover:bg-white transition-all duration-300 transform hover:scale-[1.01]">
+                        Registrar y Pagar Membresía <i class="fa-solid fa-check ml-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XFLY | Brutal Fitness Environment</title>
+    <!-- Google Fonts: Archivo Black for brutal headers, Inter for clean body copy -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    
+    <!-- FontAwesome for high-quality athletic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-xdark text-white font-sans overflow-x-hidden">
+
+    <!-- Floating Header Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-xdark/90 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo with Brutalist Style -->
+            <a href="#inicio" class="flex items-center gap-2 group">
+                <span class="font-heading text-3xl tracking-tighter text-white group-hover:text-neon transition-colors duration-300">
+                    X<span class="text-neon group-hover:text-white transition-colors duration-300">FLY</span>
+                </span>
+                <span class="bg-neon text-xdark text-[9px] font-extrabold px-1.5 py-0.5 uppercase tracking-widest rounded">GYM</span>
+            </a>
+            
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-semibold tracking-wide text-sm uppercase">
+                <a href="#inicio" class="hover:text-neon transition-colors duration-200">Inicio</a>
+                <a href="#zonas" class="hover:text-neon transition-colors duration-200">Zonas</a>
+                <a href="#clases" class="hover:text-neon transition-colors duration-200">Clases</a>
+                <a href="#sedes" class="hover:text-neon transition-colors duration-200">Sedes</a>
+                <a href="#membresias" class="hover:text-neon transition-colors duration-200">Planes</a>
+            </nav>
+            
+            <!-- Desktop Call to Action -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="login.html" class="bg-neon text-xdark hover:bg-white px-6 py-2.5 rounded font-bold uppercase text-xs tracking-wider transition-all duration-300 shadow-md shadow-neon/20 hover:shadow-white/20">
+                    Únete Ahora
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white hover:text-neon focus:outline-none" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-xdark border-b border-white/10 w-full absolute top-20 left-0 py-6 px-4 flex flex-col gap-4 font-semibold uppercase tracking-wider text-center">
+            <a href="#inicio" class="mobile-link py-2 hover:text-neon">Inicio</a>
+            <a href="#zonas" class="mobile-link py-2 hover:text-neon">Zonas</a>
+            <a href="#clases" class="mobile-link py-2 hover:text-neon">Clases</a>
+            <a href="#sedes" class="mobile-link py-2 hover:text-neon">Sedes</a>
+            <a href="#membresias" class="mobile-link py-2 hover:text-neon">Planes</a>
+            <a href="login.html" class="mobile-link bg-neon text-xdark py-3 rounded-lg font-bold text-sm tracking-widest mt-2">Únete Ahora</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Intense Dark Parallax Background Image Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=1920" 
+                 alt="Intense Gym Workout Background" 
+                 class="w-full h-full object-cover object-center opacity-30 filter grayscale contrast-125 scale-105"
+                 onerror="this.src='https://placehold.co/1920x1080/111/fff?text=XFLY+GYM'">
+            <!-- Dynamic Linear Gradients to blend imagery with brutal black style -->
+            <div class="absolute inset-0 bg-gradient-to-t from-xdark via-xdark/70 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-xdark via-transparent to-xdark"></div>
+        </div>
+
+        <!-- Floating Geometric Brutalist Accents -->
+        <div class="absolute top-1/4 left-10 w-48 h-48 bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-10 w-64 h-64 bg-neon/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Content Container -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-10 md:pt-20">
+            <!-- Glitch Tagline -->
+            <div class="inline-flex items-center gap-2 border border-neon/30 bg-neon/10 px-4 py-1.5 rounded-full mb-6 uppercase text-xs font-bold tracking-widest text-neon animate-pulse-slow">
+                <i class="fa-solid fa-bolt-lightning text-neon"></i> No es para cualquiera, es para sobrevivientes
+            </div>
+
+            <!-- Massive Brutalist Title -->
+            <h1 class="font-heading text-5xl sm:text-7xl md:text-9xl tracking-tighter uppercase leading-none mb-4">
+                REDEFINE EL <br class="hidden sm:inline">
+                <span class="text-neon relative inline-block">
+                    LÍMITE
+                    <span class="absolute -bottom-2 left-0 w-full h-2 bg-white"></span>
+                </span>
+                <span class="text-outline block sm:inline"> XFLY</span>
+            </h1>
+
+            <!-- Heavy Convincing Subtitle -->
+            <p class="max-w-2xl mx-auto text-gray-300 text-base sm:text-xl font-light mb-10 leading-relaxed">
+                Olvídate de los gimnasios tradicionales de luces cálidas y música aburrida. En <strong class="text-white font-semibold">XFLY</strong> entrenamos bajo el acero, el sudor y un ambiente implacable diseñado para forjar tu mejor versión.
+            </p>
+
+            <!-- Brutal Dual Actions -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="login.html" class="w-full sm:w-auto bg-neon text-xdark hover:bg-white text-sm sm:text-base font-extrabold uppercase px-8 py-4 rounded tracking-widest transition-all duration-300 transform hover:-translate-y-1 hover:shadow-[0_10px_25px_-5px_rgba(204,255,0,0.5)]">
+                    Comienza ahora <i class="fa-solid fa-chevron-right ml-2"></i>
+                </a>
+                <a href="#zonas" class="w-full sm:w-auto border-2 border-white/20 hover:border-neon text-white hover:text-neon text-sm sm:text-base font-extrabold uppercase px-8 py-4 rounded tracking-widest transition-all duration-300 bg-xdark/40 backdrop-blur-sm">
+                    Explorar zonas <i class="fa-solid fa-circle-play ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Key Quick Stats Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20 pt-10 border-t border-white/10">
+                <div class="text-center p-4">
+                    <p class="font-heading text-4xl sm:text-5xl text-neon">5</p>
+                    <p class="text-[11px] sm:text-xs text-gray-400 font-extrabold uppercase tracking-wider mt-1">Sedes Activas</p>
+                </div>
+                <div class="text-center p-4">
+                    <p class="font-heading text-4xl sm:text-5xl text-white">8+</p>
+                    <p class="text-[11px] sm:text-xs text-gray-400 font-extrabold uppercase tracking-wider mt-1">Clases Grupales Brutales</p>
+                </div>
+                <div class="text-center p-4">
+                    <p class="font-heading text-4xl sm:text-5xl text-neon">24/7</p>
+                    <p class="text-[11px] sm:text-xs text-gray-400 font-extrabold uppercase tracking-wider mt-1">Acceso Ilimitado</p>
+                </div>
+                <div class="text-center p-4">
+                    <p class="font-heading text-4xl sm:text-5xl text-white">50+</p>
+                    <p class="text-[11px] sm:text-xs text-gray-400 font-extrabold uppercase tracking-wider mt-1">Coaches Elite</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zones Showcase Section -->
+    <section id="zonas" class="py-24 bg-xgray relative border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <span class="text-neon font-extrabold text-xs uppercase tracking-widest block mb-2">// ARQUITECTURA DE PODER</span>
+                    <h2 class="font-heading text-4xl sm:text-6xl uppercase tracking-tighter">NUESTRAS <span class="text-outline-neon">ZONAS</span></h2>
+                </div>
+                <p class="max-w-md text-gray-400 text-sm mt-4 md:mt-0 leading-relaxed">
+                    Hemos dividido nuestro templo en 5 áreas de asalto especializadas para que ningún entrenamiento sea igual. Elige tu territorio.
+                </p>
+            </div>
+
+            <!-- Interactive Zones Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                
+                <!-- Zone 1: Musculación (Huge Hero Card) -->
+                <div class="md:col-span-8 group relative overflow-hidden rounded-xl border border-white/10 bg-xdark h-96 transition-all duration-500 hover:border-neon">
+                    <div class="absolute inset-0 z-0">
+                        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=1200" 
+                             alt="Zona Musculación" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter grayscale group-hover:grayscale-0 brightness-50 group-hover:brightness-75"
+                             onerror="this.src='https://placehold.co/1200x800/222/ccff00?text=Musculacion'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-xdark via-xdark/40 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 h-full flex flex-col justify-end p-6 sm:p-8">
+                        <span class="bg-neon text-xdark font-extrabold text-[10px] tracking-widest px-2.5 py-1 rounded w-max mb-3 uppercase">TERRITORIO HIERRO</span>
+                        <h3 class="font-heading text-3xl sm:text-4xl uppercase mb-2">ZONA DE MUSCULACIÓN BRUTAL</h3>
+                        <p class="text-gray-300 text-sm max-w-lg">
+                            Equipamiento de primer nivel Hammer Strength y pesas libres ilimitadas. Aquí las excusas se pulverizan bajo toneladas de acero templado.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Zone 2: Al Aire Libre -->
+                <div class="md:col-span-4 group relative overflow-hidden rounded-xl border border-white/10 bg-xdark h-96 transition-all duration-500 hover:border-neon">
+                    <div class="absolute inset-0 z-0">
+                        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=800" 
+                             alt="Zona Al Aire Libre" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter grayscale group-hover:grayscale-0 brightness-50 group-hover:brightness-75"
+                             onerror="this.src='https://placehold.co/800x800/222/ccff00?text=Outdoor+Zone'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-xdark via-xdark/40 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 h-full flex flex-col justify-end p-6 sm:p-8">
+                        <span class="bg-white/10 border border-white/20 text-white font-extrabold text-[10px] tracking-widest px-2.5 py-1 rounded w-max mb-3 uppercase">X-DECK</span>
+                        <h3 class="font-heading text-2xl uppercase mb-2">ZONA AL AIRE LIBRE</h3>
+                        <p class="text-gray-300 text-sm">
+                            Entrenamiento funcional, sprints y calistenia pura bajo el cielo abierto. Siente la libertad del oxígeno extremo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Zone 3: Clases Grupales -->
+                <div class="md:col-span-4 group relative overflow-hidden rounded-xl border border-white/10 bg-xdark h-96 transition-all duration-500 hover:border-neon">
+                    <div class="absolute inset-0 z-0">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&q=80&w=800" 
+                             alt="Zona Clases Grupales" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter grayscale group-hover:grayscale-0 brightness-50 group-hover:brightness-75"
+                             onerror="this.src='https://placehold.co/800x800/222/ccff00?text=Group+Classes'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-xdark via-xdark/40 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 h-full flex flex-col justify-end p-6 sm:p-8">
+                        <span class="bg-white/10 border border-white/20 text-white font-extrabold text-[10px] tracking-widest px-2.5 py-1 rounded w-max mb-3 uppercase">FIGHT & FIRE</span>
+                        <h3 class="font-heading text-2xl uppercase mb-2">SALAS GRUPALES</h3>
+                        <p class="text-gray-300 text-sm">
+                            Suelos altamente amortiguados y tecnología de iluminación reactiva para que sientas la energía comunitaria en tus venas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Zone 4: Sala de Baile -->
+                <div class="md:col-span-4 group relative overflow-hidden rounded-xl border border-white/10 bg-xdark h-96 transition-all duration-500 hover:border-neon">
+                    <div class="absolute inset-0 z-0">
+                        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&q=80&w=800" 
+                             alt="Sala de Baile" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter grayscale group-hover:grayscale-0 brightness-50 group-hover:brightness-75"
+                             onerror="this.src='https://placehold.co/800x800/222/ccff00?text=Dance+Studio'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-xdark via-xdark/40 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 h-full flex flex-col justify-end p-6 sm:p-8">
+                        <span class="bg-white/10 border border-white/20 text-white font-extrabold text-[10px] tracking-widest px-2.5 py-1 rounded w-max mb-3 uppercase">RHYTHM LAB</span>
+                        <h3 class="font-heading text-2xl uppercase mb-2">SALA DE BAILE</h3>
+                        <p class="text-gray-300 text-sm">
+                            Sistemas de acústica profesional e iluminación de club nocturno para desatar tu cardio a través del movimiento y el ritmo urbano.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Zone 5: Recuperación y Descanso -->
+                <div class="md:col-span-4 group relative overflow-hidden rounded-xl border border-white/10 bg-xdark h-96 transition-all duration-500 hover:border-neon">
+                    <div class="absolute inset-0 z-0">
+                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800" 
+                             alt="Sala de Recuperación" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter grayscale group-hover:grayscale-0 brightness-50 group-hover:brightness-75"
+                             onerror="this.src='https://placehold.co/800x800/222/ccff00?text=Recovery+Zone'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-xdark via-xdark/40 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 h-full flex flex-col justify-end p-6 sm:p-8">
+                        <span class="bg-white/10 border border-white/20 text-white font-extrabold text-[10px] tracking-widest px-2.5 py-1 rounded w-max mb-3 uppercase">BIO-RECOVERY</span>
+                        <h3 class="font-heading text-2xl uppercase mb-2">SALA DE BIENESTAR</h3>
+                        <p class="text-gray-300 text-sm">
+                            Crioterapias express, saunas finlandesas secas y jacuzzis de recuperación para regenerar tus fibras antes de tu siguiente batalla.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Group Classes Section -->
+    <section id="clases" class="py-24 bg-xdark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-16">
+                <span class="text-neon font-extrabold text-xs uppercase tracking-widest block mb-2">// DINÁMICAS EXTREMAS</span>
+                <h2 class="font-heading text-4xl sm:text-6xl uppercase tracking-tighter">
+                    8 CLASES <span class="text-outline">GRUPALES</span>
+                </h2>
+                <p class="max-w-xl mx-auto text-gray-400 text-sm mt-4 leading-relaxed">
+                    Nuestras sesiones grupales son entrenamientos de alto rendimiento guiados por entrenadores certificados que no te dejarán rendirte.
+                </p>
+                
+                <!-- Category Filters (Dynamic JavaScript filtering) -->
+                <div class="flex flex-wrap justify-center gap-2 mt-8">
+                    <button onclick="filterClasses('all')" class="class-filter-btn px-5 py-2 text-xs font-bold uppercase rounded border border-white/10 hover:border-neon hover:text-neon bg-xgray transition-all duration-200 active-filter bg-neon text-xdark border-neon">
+                        Todas las Clases
+                    </button>
+                    <button onclick="filterClasses('fuerza')" class="class-filter-btn px-5 py-2 text-xs font-bold uppercase rounded border border-white/10 hover:border-neon hover:text-neon bg-xgray transition-all duration-200">
+                        Fuerza / Potencia
+                    </button>
+                    <button onclick="filterClasses('cardio')" class="class-filter-btn px-5 py-2 text-xs font-bold uppercase rounded border border-white/10 hover:border-neon hover:text-neon bg-xgray transition-all duration-200">
+                        Cardio / HIIT
+                    </button>
+                    <button onclick="filterClasses('mente')" class="class-filter-btn px-5 py-2 text-xs font-bold uppercase rounded border border-white/10 hover:border-neon hover:text-neon bg-xgray transition-all duration-200">
+                        Balance / Ritmo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Group Classes Interactive Grid (8 Items) -->
+            <div id="classes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Class 1 -->
+                <div class="class-card bg-xgray border border-white/10 rounded-xl overflow-hidden hover:border-neon transition-all duration-300 flex flex-col justify-between" data-category="fuerza">
+                    <div class="relative h-48 bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=400" alt="Circuito de Funcional" class="w-full h-full object-cover filter contrast-125 brightness-75">
+                        <span class="absolute top-4 left-4 bg-neon text-xdark text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">Fuerza</span>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="font-heading text-lg uppercase mb-2">CIRCUITO DE FUNCIONAL</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                            Entrenamiento multiarticular que incrementa tu fuerza real y agilidad utilizando elementos de combate y suspensión.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500 font-semibold">
+                        <span><i class="fa-regular fa-clock mr-1 text-neon"></i> 50 min</span>
+                        <span><i class="fa-solid fa-fire mr-1 text-neon"></i> Alto impacto</span>
+                    </div>
+                </div>
+
+                <!-- Class 2 -->
+                <div class="class-card bg-xgray border border-white/10 rounded-xl overflow-hidden hover:border-neon transition-all duration-300 flex flex-col justify-between" data-category="cardio">
+                    <div class="relative h-48 bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&q=80&w=400" alt="Circuito HIIT" class="w-full h-full object-cover filter contrast-125 brightness-75">
+                        <span class="absolute top-4 left-4 bg-neon text-xdark text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">Cardio</span>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="font-heading text-lg uppercase mb-2">CIRCUITO HIIT</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                            Intervalos de alta intensidad diseñados para disparar tu metabolismo y maximizar la quema de grasa hasta por 36 horas.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500 font-semibold">
+                        <span><i class="fa-regular fa-clock mr-1 text-neon"></i> 45 min</span>
+                        <span><i class="fa-solid fa-fire mr-1 text-neon"></i> Extremo</span>
+                    </div>
+                </div>
+
+                <!-- Class 3 -->
+                <div class="class-card bg-xgray border border-white/10 rounded-xl overflow-hidden hover:border-neon transition-all duration-300 flex flex-col justify-between" data-category="cardio">
+                    <div class="relative h-48 bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&q=80&w=400" alt="X-Spinning" class="w-full h-full object-cover filter contrast-125 brightness-75">
+                        <span class="absolute top-4 left-4 bg-neon text-xdark text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">Cardio</span>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="font-heading text-lg uppercase mb-2">X-SPINNING DJ LIVE</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                            Pedalea al compás de bajos potentes y luces de festival. Sesiones inmersivas guiadas con un DJ en cabina real.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500 font-semibold">
+                        <span><i class="fa-regular fa-clock mr-1 text-neon"></i> 50 min</span>
+                        <span><i class="fa-solid fa-music mr-1 text-neon"></i> Concierto</span>
+                    </div>
+                </div>
+
+                <!-- Class 4 -->
+                <div class="class-card bg-xgray border border-white/10 rounded-xl overflow-hidden hover:border-neon transition-all duration-300 flex flex-col justify-between" data-category="fuerza">
+                    <div class="relative h-48 bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&q=80&w=400" alt="Combat Box" class="w-full h-full object-cover filter contrast-125 brightness-75">
+                        <span class="absolute top-4 left-4 bg-neon text-xdark text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">Fuerza</span>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="font-heading text-lg uppercase mb-2">COMBAT BOX</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                            Saca la frustración golpeando sacos profesionales combinando disciplinas como Kickboxing, Muay Thai y boxeo de sombra.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500 font-semibold">
+                        <span><i class="fa-regular fa-clock mr-1 text-neon"></i> 60 min</span>
+                        <span><i class="fa-solid fa-fire mr-1 text-neon"></i> Demoledor</span>
+                    </div>
+                </div>
+
+                <!-- Class 5 -->
+                <div class="class-card bg-xgray border border-white/10 rounded-xl overflow-hidden hover:border-neon transition-all duration-300 flex flex-col justify-between" data-category="mente">
+                    <div class="relative h-48 bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&q=80&w=400" alt="Dance Crew" class="w-full h-full object-cover filter contrast-125 brightness-75">
+                        <span class="absolute top-4 left-4 bg-neon text-xdark text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">Mente / Ritmo</span>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="font-heading text-lg uppercase mb-2">DANCE CREW</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                            Libera tu cuerpo combinando técnicas urbanas, hip hop y ritmos latinos con coreografías de alto consumo calórico.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500 font-semibold">
+                        <span><i class="fa-regular fa-clock mr-1 text-neon"></i> 55 min</span>
+                        <span><i class="fa-solid fa-heart mr-1 text-neon"></i> Muy divertido</span>
+                    </div>
+                </div>
+
+                <!-- Class 6 -->
+                <div class="class-card bg-xgray border border-white/10 rounded-xl overflow-hidden hover:border-neon transition-all duration-300 flex flex-col justify-between" data-category="fuerza">
+                    <div class="relative h-48 bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=400" alt="Power Lifting" class="w-full h-full object-cover filter contrast-125 brightness-75">
+                        <span class="absolute top-4 left-4 bg-neon text-xdark text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">Fuerza</span>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="font-heading text-lg uppercase mb-2">POWER LIFTING ELITE</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                            Perfecciona tus levantamientos de competencia: sentadilla (squat), press de banca (bench press) y peso muerto (deadlift).
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500 font-semibold">
+                        <span><i class="fa-regular fa-clock mr-1 text-neon"></i> 60 min</span>
+                        <span><i class="fa-solid fa-dumbbell mr-1 text-neon"></i> Fuerza Pura</span>
+                    </div>
+                </div>
+
+                <!-- Class 7 -->
+                <div class="class-card bg-xgray border border-white/10 rounded-xl overflow-hidden hover:border-neon transition-all duration-300 flex flex-col justify-between" data-category="fuerza">
+                    <div class="relative h-48 bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1544033527-b192daee1f5b?auto=format&fit=crop&q=80&w=400" alt="Calistenia Pro" class="w-full h-full object-cover filter contrast-125 brightness-75">
+                        <span class="absolute top-4 left-4 bg-neon text-xdark text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">Fuerza</span>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="font-heading text-lg uppercase mb-2">CALISTENIA PRO</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                            Aprende a dominar la gravedad utilizando únicamente tu peso corporal. Trabajo intensivo en barras paralelas, anillas y suelo.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500 font-semibold">
+                        <span><i class="fa-regular fa-clock mr-1 text-neon"></i> 55 min</span>
+                        <span><i class="fa-solid fa-person-running mr-1 text-neon"></i> Gimnástico</span>
+                    </div>
+                </div>
+
+                <!-- Class 8 -->
+                <div class="class-card bg-xgray border border-white/10 rounded-xl overflow-hidden hover:border-neon transition-all duration-300 flex flex-col justify-between" data-category="mente">
+                    <div class="relative h-48 bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=400" alt="Yoga Flow" class="w-full h-full object-cover filter contrast-125 brightness-75">
+                        <span class="absolute top-4 left-4 bg-neon text-xdark text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">Mente / Ritmo</span>
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="font-heading text-lg uppercase mb-2">YOGA DE ALTO RENDIMIENTO</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                            Yoga dinámico (Vinyasa Flow) con transiciones rápidas para estirar los músculos fatigados, ganar potencia isométrica y calmar tu mente.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500 font-semibold">
+                        <span><i class="fa-regular fa-clock mr-1 text-neon"></i> 60 min</span>
+                        <span><i class="fa-solid fa-brain mr-1 text-neon"></i> Balance</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sedes Section -->
+    <section id="sedes" class="py-24 bg-xgray relative border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-16">
+                <span class="text-neon font-extrabold text-xs uppercase tracking-widest block mb-2">// EXPANSIÓN IMPLACABLE</span>
+                <h2 class="font-heading text-4xl sm:text-6xl uppercase tracking-tighter">NUESTRAS <span class="text-outline-neon">5 SEDES</span></h2>
+                <p class="max-w-xl mx-auto text-gray-400 text-sm mt-4 leading-relaxed">
+                    Un único carnet te da acceso ilimitado a cualquiera de nuestros 5 cuarteles generales en la ciudad. Escoge el que hoy será tu campo de batalla.
+                </p>
+            </div>
+
+            <!-- Locations Interactive Layout (Left selector / Right Info & Mock Map) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Left Buttons List (The 5 Sedes) -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    
+                    <!-- Sede 1 -->
+                    <button onclick="selectSede(1)" id="btn-sede-1" class="sede-tab-btn text-left p-6 rounded-xl border border-white/10 hover:border-neon bg-xdark transition-all duration-300 flex justify-between items-center group active-sede border-l-4 border-l-neon">
+                        <div>
+                            <h3 class="font-heading text-lg uppercase tracking-tight group-hover:text-neon transition-colors duration-200">XFLY Downtown Central</h3>
+                            <p class="text-xs text-gray-400 mt-1"><i class="fa-solid fa-location-dot mr-1 text-neon"></i> Av. Principal 1024, Distrito Centro</p>
+                        </div>
+                        <span class="w-10 h-10 flex items-center justify-center rounded-full bg-xgray border border-white/10 group-hover:bg-neon group-hover:text-xdark transition-all duration-300">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                    <!-- Sede 2 -->
+                    <button onclick="selectSede(2)" id="btn-sede-2" class="sede-tab-btn text-left p-6 rounded-xl border border-white/10 hover:border-neon bg-xdark transition-all duration-300 flex justify-between items-center group">
+                        <div>
+                            <h3 class="font-heading text-lg uppercase tracking-tight group-hover:text-neon transition-colors duration-200">XFLY Warehouse Norte</h3>
+                            <p class="text-xs text-gray-400 mt-1"><i class="fa-solid fa-location-dot mr-1 text-neon"></i> Calle Industrial 455, Parque Norte</p>
+                        </div>
+                        <span class="w-10 h-10 flex items-center justify-center rounded-full bg-xgray border border-white/10 group-hover:bg-neon group-hover:text-xdark transition-all duration-300">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                    <!-- Sede 3 -->
+                    <button onclick="selectSede(3)" id="btn-sede-3" class="sede-tab-btn text-left p-6 rounded-xl border border-white/10 hover:border-neon bg-xdark transition-all duration-300 flex justify-between items-center group">
+                        <div>
+                            <h3 class="font-heading text-lg uppercase tracking-tight group-hover:text-neon transition-colors duration-200">XFLY Coast Outdoor (Sur)</h3>
+                            <p class="text-xs text-gray-400 mt-1"><i class="fa-solid fa-location-dot mr-1 text-neon"></i> Malecón Costanera 18, Zona Sur</p>
+                        </div>
+                        <span class="w-10 h-10 flex items-center justify-center rounded-full bg-xgray border border-white/10 group-hover:bg-neon group-hover:text-xdark transition-all duration-300">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                    <!-- Sede 4 -->
+                    <button onclick="selectSede(4)" id="btn-sede-4" class="sede-tab-btn text-left p-6 rounded-xl border border-white/10 hover:border-neon bg-xdark transition-all duration-300 flex justify-between items-center group">
+                        <div>
+                            <h3 class="font-heading text-lg uppercase tracking-tight group-hover:text-neon transition-colors duration-200">XFLY Skyline Este</h3>
+                            <p class="text-xs text-gray-400 mt-1"><i class="fa-solid fa-location-dot mr-1 text-neon"></i> Centro Financiero Piso 12, Zona Empresarial</p>
+                        </div>
+                        <span class="w-10 h-10 flex items-center justify-center rounded-full bg-xgray border border-white/10 group-hover:bg-neon group-hover:text-xdark transition-all duration-300">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                    <!-- Sede 5 -->
+                    <button onclick="selectSede(5)" id="btn-sede-5" class="sede-tab-btn text-left p-6 rounded-xl border border-white/10 hover:border-neon bg-xdark transition-all duration-300 flex justify-between items-center group">
+                        <div>
+                            <h3 class="font-heading text-lg uppercase tracking-tight group-hover:text-neon transition-colors duration-200">XFLY Recovery Studio West</h3>
+                            <p class="text-xs text-gray-400 mt-1"><i class="fa-solid fa-location-dot mr-1 text-neon"></i> Av. Primavera 890, Zona Residencial Oeste</p>
+                        </div>
+                        <span class="w-10 h-10 flex items-center justify-center rounded-full bg-xgray border border-white/10 group-hover:bg-neon group-hover:text-xdark transition-all duration-300">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                </div>
+
+                <!-- Right Live Map Info Card -->
+                <div class="lg:col-span-7 bg-xdark border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    
+                    <!-- Sede Visual Info Block (Dynamic Content) -->
+                    <div id="sede-details-panel">
+                        <div class="relative h-64 rounded-xl overflow-hidden mb-6">
+                            <img id="sede-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Gym Location Details" class="w-full h-full object-cover filter brightness-50">
+                            <div class="absolute inset-0 bg-gradient-to-t from-xdark to-transparent"></div>
+                            <span id="sede-badge" class="absolute bottom-4 left-4 bg-neon text-xdark text-xs font-heading px-3 py-1.5 uppercase rounded-full tracking-wider">SEDE CENTRAL</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 id="sede-name" class="font-heading text-2xl uppercase text-white">XFLY DOWNTOWN CENTRAL</h3>
+                            <p id="sede-desc" class="text-gray-300 text-sm leading-relaxed">
+                                Nuestro cuartel principal. Cuenta con más de 1200 metros cuadrados, zona dedicada a musculación Hammer Strength de alta exigencia, pista de sprint cubierta de 40 metros y la sala de recovery premium.
+                            </p>
+                            
+                            <!-- Highlights -->
+                            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/10 text-xs">
+                                <div>
+                                    <p class="text-gray-400 uppercase font-bold">Horario:</p>
+                                    <p id="sede-horario" class="text-white mt-0.5">Lunes a Domingo (24 Horas Abierto)</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 uppercase font-bold">Capacidad:</p>
+                                    <p id="sede-capacidad" class="text-white mt-0.5">Hasta 250 atletas en simultáneo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Call action specifically for that sede -->
+                    <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <span class="text-xs text-gray-400"><i class="fa-solid fa-phone mr-1.5 text-neon"></i> Contacto directo: <strong id="sede-telefono" class="text-white">+34 910 223 111</strong></span>
+                        <a href="#contacto-form" class="bg-white hover:bg-neon text-xdark text-xs font-bold uppercase tracking-wider py-3 px-6 rounded text-center transition-all duration-300">
+                            Agendar Visita Guiada
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership & Interactive Pricing Section -->
+    <section id="membresias" class="py-24 bg-xdark relative overflow-hidden">
+        
+        <!-- Big decorative blurred sphere background -->
+        <div class="absolute -right-32 bottom-20 w-96 h-96 bg-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-neon font-extrabold text-xs uppercase tracking-widest block mb-2">// COMIENZA HOY</span>
+                <h2 class="font-heading text-4xl sm:text-6xl uppercase tracking-tighter">PLANES DE <span class="text-outline">COMBATE</span></h2>
+                <p class="max-w-xl mx-auto text-gray-400 text-sm mt-4">
+                    Elige el nivel de acceso que deseas. Sin cláusulas abusivas ni comisiones ocultas. Cancela cuando quieras.
+                </p>
+            </div>
+
+            <!-- Pricing Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch mb-16">
+                
+                <!-- Plan 1: Single Access -->
+                <div class="bg-xgray border border-white/10 rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 hover:border-white/30 hover:scale-105">
+                    <div>
+                        <span class="text-[11px] font-extrabold tracking-widest text-gray-400 uppercase bg-white/5 border border-white/10 px-3 py-1 rounded">BASIC SQUAD</span>
+                        <h3 class="font-heading text-2xl uppercase mt-4">PASE INDIVIDUAL</h3>
+                        <p class="text-xs text-gray-400 mt-1">Acceso a una sede seleccionada</p>
+                        
+                        <div class="my-8">
+                            <span class="font-heading text-5xl">$29</span>
+                            <span class="text-xs text-gray-400 tracking-wider font-semibold">/ al mes</span>
+                        </div>
+                        
+                        <!-- Perks List -->
+                        <ul class="space-y-4 text-xs text-gray-300 border-t border-white/10 pt-6">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-neon"></i> Acceso completo a 1 Sede elegida
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-neon"></i> Zona de musculación ilimitada
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-neon"></i> Acceso a vestuarios y duchas
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-500 line-through">
+                                <i class="fa-solid fa-xmark"></i> Acceso ilimitado a las 8 clases grupales
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-500 line-through">
+                                <i class="fa-solid fa-xmark"></i> Recovery zone e hidromasajes
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <button onclick="openMembershipModal('Individual ($29/mes)')" class="w-full mt-8 bg-white text-xdark font-bold text-xs uppercase tracking-wider py-4 rounded hover:bg-neon transition-colors duration-300">
+                        Seleccionar Plan
+                    </button>
+                </div>
+
+                <!-- Plan 2: All Access Black (Best Seller) -->
+                <div class="bg-xgray border-2 border-neon rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 hover:scale-105 relative shadow-xl shadow-neon/10">
+                    <!-- Popular Tag -->
+                    <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-neon text-xdark text-[10px] font-extrabold uppercase px-4 py-1.5 rounded tracking-widest">RECOMENDADO</span>
+                    
+                    <div>
+                        <span class="text-[11px] font-extrabold tracking-widest text-neon uppercase bg-neon/10 border border-neon/20 px-3 py-1 rounded">BLACK GOLD</span>
+                        <h3 class="font-heading text-2xl uppercase mt-4">ACCESO TOTAL MULTISEDE</h3>
+                        <p class="text-xs text-neon mt-1 font-semibold">Tu mejor inversión corporal</p>
+                        
+                        <div class="my-8">
+                            <span class="font-heading text-5xl">$49</span>
+                            <span class="text-xs text-neon tracking-wider font-extrabold">/ al mes</span>
+                        </div>
+                        
+                        <!-- Perks List -->
+                        <ul class="space-y-4 text-xs text-gray-100 border-t border-white/10 pt-6">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-neon"></i> Acceso total e ilimitado a las 5 Sedes
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-neon"></i> Acceso total a las 8 clases grupales
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-neon"></i> Entrada preferencial 24/7
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-neon"></i> 2 Invitaciones de amigos al mes gratis
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-500 line-through">
+                                <i class="fa-solid fa-xmark"></i> Zona VIP Bio-Recovery criogenia ilimitada
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <button onclick="openMembershipModal('Multisede ($49/mes)')" class="w-full mt-8 bg-neon text-xdark font-bold text-xs uppercase tracking-widest py-4 rounded hover:bg-white transition-colors duration-300">
+                        Adquirir Acceso Total
+                    </button>
+                </div>
+
+                <!-- Plan 3: VIP Elite Recovery -->
+                <div class="bg-xgray border border-white/10 rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 hover:border-white/30 hover:scale-105">
+                    <div>
+                        <span class="text-[11px] font-extrabold tracking-widest text-gray-400 uppercase bg-white/5 border border-white/10 px-3 py-1 rounded">ELITE COMMAND</span>
+                        <h3 class="font-heading text-2xl uppercase mt-4">VIP RECOVERY ELITE</h3>
+                        <p class="text-xs text-gray-400 mt-1">Para atletas de alto rendimiento</p>
+                        
+                        <div class="my-8">
+                            <span class="font-heading text-5xl">$79</span>
+                            <span class="text-xs text-gray-400 tracking-wider font-semibold">/ al mes</span>
+                        </div>
+                        
+                        <!-- Perks List -->
+                        <ul class="space-y-4 text-xs text-gray-300 border-t border-white/10 pt-6">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-neon"></i> Todo lo que incluye el plan Black Gold
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-neon"></i> Acceso ilimitado a Zona Bio-Recovery
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-neon"></i> Evaluación nutricional personalizada al mes
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-neon"></i> Toalla, hidratación y shake de proteína incluido por sesión
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-neon"></i> Casillero privado permanente
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <button onclick="openMembershipModal('VIP Recovery Elite ($79/mes)')" class="w-full mt-8 bg-white text-xdark font-bold text-xs uppercase tracking-wider py-4 rounded hover:bg-neon transition-colors duration-300">
+                        Conseguir VIP Elite
+                    </button>
+                </div>
+
+            </div>
+
+            </div>
+    </section>
+
+    <!-- Testimonios Section (HU-16) -->
+    <section id="testimonios" class="py-24 bg-xgraylight relative border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-neon font-extrabold text-xs uppercase tracking-widest block mb-2">// LA VOZ DEL ESCUADRÓN</span>
+                <h2 class="font-heading text-4xl sm:text-6xl uppercase tracking-tighter">TESTIMONIOS DE <span class="text-outline-neon">ATLETAS</span></h2>
+            </div>
+            <div id="contenedor-testimonios" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonials will be injected here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-xdark border-t border-white/10 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Col 1: Brand Info -->
+                <div>
+                    <a href="#inicio" class="flex items-center gap-2 group mb-4">
+                        <span class="font-heading text-3xl tracking-tighter text-white group-hover:text-neon transition-colors duration-300">
+                            X<span class="text-neon">FLY</span>
+                        </span>
+                    </a>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Un espacio sin compromisos suaves. Diseñado únicamente para los amantes de la superación de marcas personales y el entrenamiento absoluto.
+                    </p>
+                    <div class="flex items-center gap-4 mt-6">
+                        <a href="#" class="w-8 h-8 rounded-full border border-white/10 hover:border-neon text-white hover:text-neon flex items-center justify-center transition-colors duration-200" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full border border-white/10 hover:border-neon text-white hover:text-neon flex items-center justify-center transition-colors duration-200" aria-label="TikTok">
+                            <i class="fa-brands fa-tiktok text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full border border-white/10 hover:border-neon text-white hover:text-neon flex items-center justify-center transition-colors duration-200" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div>
+                    <h4 class="font-heading text-xs uppercase tracking-wider text-neon mb-4">MAPA DEL SITIO</h4>
+                    <ul class="space-y-2 text-xs text-gray-400 font-semibold">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Inicio de Asalto</a></li>
+                        <li><a href="#zonas" class="hover:text-white transition-colors">Zonas de Fuerza</a></li>
+                        <li><a href="#clases" class="hover:text-white transition-colors">Clases Grupales (8)</a></li>
+                        <li><a href="#sedes" class="hover:text-white transition-colors">Localización Sedes</a></li>
+                        <li><a href="#membresias" class="hover:text-white transition-colors">Planes y Tarifas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Legal stuff -->
+                <div>
+                    <h4 class="font-heading text-xs uppercase tracking-wider text-white mb-4">AVISOS LEGALES</h4>
+                    <ul class="space-y-2 text-xs text-gray-400 font-semibold">
+                        <li><a href="#" class="hover:text-neon transition-colors">Términos del Servicio</a></li>
+                        <li><a href="#" class="hover:text-neon transition-colors">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-neon transition-colors">Política de Cookies</a></li>
+                        <li><a href="#" class="hover:text-neon transition-colors">Reglas del Gimnasio</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact / Help -->
+                <div>
+                    <h4 class="font-heading text-xs uppercase tracking-wider text-neon mb-4">SOPORTE 24/7</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-3">¿Tienes alguna consulta o problema con tu acceso biométrico?</p>
+                    <a href="mailto:soporte@xflygym.com" class="text-xs text-white font-bold block hover:underline"><i class="fa-regular fa-envelope mr-1.5 text-neon"></i> soporte@xflygym.com</a>
+                    <p class="text-xs text-gray-400 mt-2"><i class="fa-solid fa-phone mr-1.5 text-neon"></i> +34 910 223 111</p>
+                </div>
+
+            </div>
+
+            <!-- Copyright footer banner -->
+            <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-gray-500 gap-4">
+                <p>&copy; 2026 XFLY GYM S.L. Todos los derechos reservados. Diseñado bajo estándares de máxima exigencia.</p>
+                <div class="flex gap-4">
+                    <span>Volt Dark Engine v4.2</span>
+                    <span>•</span>
+                    <span>Hecho con <i class="fa-solid fa-heart text-neon"></i> por la Tribu XFLY</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom interactive features -->
+    <script src="js/landing.js"></script>
+</body>
+</html>
